@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vibe Coding Apps</title>
+    <link rel="icon" href="data:,">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .app-card {
@@ -13,6 +14,22 @@
             transform: translateY(-5px);
             box-shadow: 0 20px 40px rgba(0,0,0,0.1);
         }
+        .valzect-card {
+            position: relative;
+            isolation: isolate;
+            padding: 146px 14px 24px;
+            background: linear-gradient(#07101e 55%, #141525);
+        }
+        .valzect-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            z-index: -1;
+            height: 180px;
+            border-radius: inherit;
+            background: linear-gradient(transparent 40%, #07101e 92%),
+                        url('./valzect/art/01.webp') center calc(20% + 32px) / cover no-repeat;
+        }
     </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-purple-400 via-pink-500 to-red-500">
@@ -21,7 +38,7 @@
             <h1 class="text-5xl font-bold text-white mb-4">
                 Vibe Coding Apps
             </h1>
-            <p class="text-xl text-white opacity-90">
+            <p class="text-base sm:text-xl text-white opacity-90">
                 楽しく学べるウェブアプリケーション集
             </p>
         </header>
@@ -32,6 +49,18 @@
                 <span>Apps</span>
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- 裂界合体 ヴァルゼクト -->
+                <a href="./valzect/" class="app-card valzect-card rounded-2xl text-center shadow-xl block no-underline text-white">
+                    <h3 class="text-2xl font-bold leading-tight">
+                        <span class="block text-xs tracking-[0.32em] text-teal-200 mb-1">VALZECT</span>
+                        裂界合体 ヴァルゼクト
+                    </h3>
+                    <p class="text-sm my-3 text-slate-200">海が、空へ墜ちていく。<br>3形態で戦う3Dロボットシューティング</p>
+                    <span class="inline-block text-sm font-bold py-2 px-6 rounded-full bg-rose-700 ring-1 ring-rose-400">
+                        出撃する
+                    </span>
+                </a>
 
                 <!-- 1. ひらがな書き順れんしゅう (最新) -->
                 <a href="./hiragana-practice/" class="app-card rounded-2xl p-8 text-center shadow-xl block no-underline" style="background: linear-gradient(135deg, #faf0e6 0%, #f5d5b8 100%);">

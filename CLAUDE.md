@@ -30,6 +30,7 @@ This repository is a **monorepo** containing multiple AI-powered applications bu
 | None | `docs/kids-learning/` | Standalone learning app |
 | None | `docs/walkingpad/` | WalkPad Console (KS-HD-Z1D treadmill via Web Bluetooth, 3D runner) |
 | None | `docs/niigata-3d/` | Niigata Station 3D map (2027 Bandai plaza plan + Toki Messe / Ryutopia areas; PLATEAU + OSM + city plans, three.js) |
+| `valzect/` | `docs/valzect/` | 裂界合体 ヴァルゼクト (VALZECT, a third-person transforming mecha shooter with three battlefields, a 3D hangar and an art gallery, built with Three.js and Vite) |
 | `todo-pilot/` | `docs/todo-pilot/` | Todo Pilot: airplane flight game with airport takeoff and landing (three.js) |
 | None | `docs/niigata-broom/` | Houki de Nippon (formerly Niigata Broom Flight): Minecraft-style voxel flight; Niigata Chuo-ku from PLATEAU, 12 major cities prebuilt in `data/cities/`, any municipality generated in-browser from OpenFreeMap + GSI DEM; rings, loops, weather, Japan-map completion, localStorage records (three.js) |
 | None | `docs/ruby-tanks/` | Ruby Tanks (tank-AI programming battle on ruby.wasm / CRuby 3.4, BGM via Ruby DSL) |
