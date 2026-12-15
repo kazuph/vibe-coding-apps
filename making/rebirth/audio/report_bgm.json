@@ -1,0 +1,64 @@
+{
+  "bgm": [
+    {
+      "file": "ending.mp3",
+      "codec": "mp3",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration": 48.811,
+      "size_bytes": 977324,
+      "mean_db": -17.5,
+      "max_db": -2.3,
+      "key": "ending",
+      "seamless_loop": false
+    },
+    {
+      "file": "stage1.mp3",
+      "codec": "mp3",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration": 70.837,
+      "size_bytes": 1417964,
+      "mean_db": -18.6,
+      "max_db": -2.4,
+      "key": "stage1",
+      "seamless_loop": true
+    },
+    {
+      "file": "stage2.mp3",
+      "codec": "mp3",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration": 71.219,
+      "size_bytes": 1425644,
+      "mean_db": -18.2,
+      "max_db": -2.0,
+      "key": "stage2",
+      "seamless_loop": true
+    },
+    {
+      "file": "stage3.mp3",
+      "codec": "mp3",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration": 72.885,
+      "size_bytes": 1458764,
+      "mean_db": -18.2,
+      "max_db": -2.1,
+      "key": "stage3",
+      "seamless_loop": true
+    },
+    {
+      "file": "title.mp3",
+      "codec": "mp3",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration": 55.708,
+      "size_bytes": 1115564,
+      "mean_db": -18.5,
+      "max_db": -1.7,
+      "key": "title",
+      "seamless_loop": true
+    }
+  ]
+}

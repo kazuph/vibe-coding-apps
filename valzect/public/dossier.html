@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>機体資料・ライセンス｜裂界合体 ヴァルゼクト</title>
+<meta name="theme-color" content="#040911">
+<link rel="icon" href="./art/01.webp">
+<style>
+@font-face {
+  font-family:'Barlow Condensed'; font-weight:700; font-display:swap;
+  src:url('./node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2') format('woff2');
+}
+:root {
+  color-scheme:dark;
+  --ink:#040911; --gold:#ffce80; --cyan:#76fff7; --edge:#a6caff38;
+  --muted:#a7bed2; --num:'Barlow Condensed',sans-serif;
+  --alert:linear-gradient(110deg,#b72819,#ee512d);
+  --cut:polygon(0 0,100% 0,100% calc(100% - .85rem),calc(100% - .85rem) 100%,0 100%);
+  font:500 min(1.25vw,2.22222dvh)/1.6 'Hiragino Kaku Gothic ProN',system-ui,sans-serif;
+  background:var(--ink); color:#f7faff;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,figure,dl,dd { margin:0 }
+body {
+  min-height:100dvh; display:grid; place-items:center;
+  background:radial-gradient(ellipse at 68% 25%,#112738,transparent 65%),var(--ink);
+}
+[hidden] { display:none!important }
+a { color:inherit; text-decoration:none }
+button { border:0; background:none; font:inherit; cursor:pointer; padding:0; color:inherit }
+a:hover,button:enabled:hover { color:var(--cyan) }
+:focus-visible { outline:2px solid var(--gold); outline-offset:3px }
+b,strong,th { font-weight:750 }
+em { font-style:normal; color:var(--gold) }
+img { display:block; width:100%; object-fit:cover }
+p { color:#c3d4e5; font-size:.96rem; line-height:1.75; text-wrap:pretty }
+small,.tag,.brand,.folio,.data,.tabs,.keys,.number {
+  font:700 .91rem/1.2 var(--num); letter-spacing:.13em; color:var(--cyan);
+}
+#deck { width:80rem; height:45rem; display:grid; grid-template-rows:4.15rem 1fr 4.6rem; position:relative }
+header,footer,.brand,.links,.controls,.tabs,.tag,.folio,.stats,.credit,.flow,.metric {
+  display:flex; align-items:center;
+}
+header,footer { margin:0 3.5rem; justify-content:space-between; position:relative; z-index:2 }
+header { border-bottom:1px solid var(--edge) }
+.brand { gap:1rem; color:#c4d6e5; letter-spacing:.2em }
+.brand b { font:italic 700 1.9rem/.95 var(--num); color:var(--cyan); letter-spacing:-.025em }
+.brand i { color:#66839b; font-size:1.4rem }
+.links { gap:1.8rem; font-size:.87rem; letter-spacing:.09em; font-weight:700 }
+.links a:last-child { color:var(--gold); padding:.38rem 1.15rem; border:1px solid #ffce8077 }
+.links a:last-child:hover { background:#ffce801a }
+main { min-height:0; position:relative; touch-action:pan-y pinch-zoom }
+section { height:100%; padding:1.68rem 3.5rem 1.7rem; position:relative; isolation:isolate }
+section::before {
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:linear-gradient(90deg,#85cfff08 1px,transparent 1px),
+             linear-gradient(#85cfff08 1px,transparent 1px);
+  background-size:3.5rem 3.5rem; mask-image:linear-gradient(105deg,transparent 15%,#000);
+}
+.tag { gap:.85rem; letter-spacing:.21em; margin-bottom:.8rem }
+.tag b { background:var(--alert); color:white; padding:.2rem .9rem; font-size:1.06rem; transform:skew(-12deg) }
+.tag::after { content:""; width:3.3rem; height:2px; background:currentColor; opacity:.5 }
+h1 { font-size:2.45rem; line-height:1.25; letter-spacing:.045em; font-weight:900; text-wrap:balance }
+h2 { font-size:1.3rem; line-height:1.4; letter-spacing:.025em }
+h3 { font-size:1.02rem; line-height:1.5 }
+footer { border-top:1px solid var(--edge); gap:1rem }
+footer::before { content:""; position:absolute; top:-1px; width:var(--progress,20%); height:2px; background:var(--cyan); transition:width .32s ease }
+.folio { gap:.65rem; color:var(--muted) }
+.folio strong { font:italic 700 2rem/1 var(--num); color:white }
+.controls,.tabs { gap:.55rem }
+.controls { position:absolute; left:50%; transform:translateX(-50%) }
+.tabs a,.controls button {
+  display:grid; place-items:center; width:3.2rem; height:2.45rem;
+  border:1px solid var(--edge); background:#101d2a; color:#ccdeee;
+}
+.tabs a { font-size:1.12rem; letter-spacing:.05em }
+.controls button { width:3rem; font-size:1.15rem }
+.controls button:disabled { cursor:default; opacity:.32 }
+.tabs [aria-current] { background:var(--alert); border-color:#ff9165; color:white }
+.tabs a:hover,.controls button:enabled:hover { border-color:var(--cyan) }
+.keys { font-size:.8rem; color:var(--muted); letter-spacing:.1em }
+.keys b { color:white; margin-right:.35rem }
+/* 01 — sortie */
+.cover { position:absolute; width:55%; height:calc(100% + 4.15rem); top:-4.15rem; right:0; z-index:-1;
+  object-position:50% 25%; mask-image:linear-gradient(90deg,transparent,#000 39%,#000 91%,transparent) }
+.overview::after { content:""; position:absolute; inset:-4.15rem 0 0; z-index:-1;
+  background:linear-gradient(#040911e8,transparent 23%,transparent 58%,#040911 94%) }
+.overview h1 { margin:.9rem 0 .62rem; font-size:2.83rem; letter-spacing:.025em }
+.overview .intro { max-width:39rem }
+.loadout { margin:.85rem 0; width:38rem }
+.form { display:grid; grid-template-columns:2.8rem 8rem 1fr; align-items:center;
+  padding:.49rem 0; border-top:1px solid var(--edge); background:linear-gradient(90deg,#0d2031aa,transparent) }
+.form .number { font-size:1.55rem; text-align:center; color:var(--gold); letter-spacing:0 }
+.form b { font-size:1.08rem }
+.form small { display:block; font-size:.74rem; margin-top:.08rem }
+.form p { font-size:.91rem }
+.sectors { border-top:1px solid #ffce8066; padding-top:.78rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem }
+.sectors div { border-left:2px solid var(--gold); padding-left:1.1rem; background:linear-gradient(90deg,#040911aa,transparent) }
+.sectors small { color:var(--gold); font-size:.78rem }
+.sectors b { display:block; font-size:1.06rem; margin:.12rem 0 }
+.sectors p { font-size:.87rem; color:#bccfe1 }
+.caption { position:absolute; bottom:10.5rem; right:3.6rem; text-align:right; text-shadow:0 2px 7px #000 }
+.caption b { display:block; font:italic 700 2.3rem/1.1 var(--num); letter-spacing:.09em }
+/* 02 — construction */
+.split { display:grid; grid-template-columns:29rem 1fr; gap:2.8rem; margin-top:1.65rem }
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:1rem }
+.compare figure { position:relative; background:#152332; clip-path:var(--cut) }
+.compare img { height:18.6rem; object-position:left; width:100% }
+
+.compare figcaption { background:#101e2c; font-size:.89rem; font-weight:700; padding:.57rem .83rem }
+.compare small { display:block; margin-bottom:.18rem; font-size:.75rem }
+.compare figure:first-child small { color:var(--muted) }
+.notes { display:grid; gap:1.05rem; align-content:start }
+.notes article { border-top:1px solid var(--edge); padding-top:.66rem }
+.notes small { color:var(--gold); margin-right:.85rem }
+.notes p { margin-top:.32rem }
+.stats { margin-top:1.05rem; justify-content:space-between; padding-right:.7rem }
+.data { font-size:2.08rem; letter-spacing:.01em; line-height:1; display:block }
+.stats div { font-size:.78rem; color:var(--muted) }
+.stats i { font-style:normal; font-size:1.04rem }
+.stats div+div { border-left:1px solid var(--edge); padding-left:1.2rem }
+/* 03 — sound */
+.audio .split { grid-template-columns:1.07fr 1fr }
+.audio .notes { gap:.95rem }
+.audio h2 { font:700 1.55rem/1.15 var(--num); letter-spacing:.01em }
+.audio h2 span { color:var(--gold); font-size:1rem; margin-left:.65rem; letter-spacing:.07em }
+.audio .notes article:last-child h2 { color:var(--cyan) }
+.packing { background:linear-gradient(130deg,#152e40,#091323); padding:1.35rem 1.75rem; clip-path:var(--cut); align-self:start; position:relative }
+.packing img { position:absolute; right:0; top:0; height:10.5rem; opacity:.25; mask-image:linear-gradient(#000,transparent); object-position:center 14% }
+.packing small,.metric,.bar { position:relative }
+.metric { font:700 2.25rem/1.3 var(--num); gap:1rem; margin:.3rem 0 }
+.metric strong { font:700 3.45rem/1.15 var(--num); color:var(--gold) }
+.metric span { font-size:1.5rem; color:var(--muted) }
+.bar { height:.68rem; background:#718ba560; margin:.7rem 0 1.15rem }
+.bar span { display:block; width:41.4%; height:100%; background:var(--alert) }
+.packing dl { margin-bottom:.85rem }
+.packing dl div,.archive { display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid var(--edge); padding:.44rem 0 }
+.packing dt,.archive { font-size:.9rem }
+.packing dd,.archive b { font:700 1.33rem/1.3 var(--num); color:var(--cyan) }
+.archive { border:0; color:var(--muted) }
+.archive b { color:white }
+/* 04 — production */
+.flow { margin:1.55rem 0 1.15rem; gap:1.1rem; padding:.65rem 1.25rem; background:linear-gradient(90deg,#143046,#12202e55); font-weight:700; font-size:.98rem }
+.flow span { color:var(--cyan); flex:1; text-align:center }
+.crew { display:grid; grid-template-columns:.76fr 1.13fr 1.13fr; gap:1rem }
+.crew article { background:linear-gradient(125deg,#15283bea,#0b1522b0); border-top:2px solid var(--cyan); padding:1.08rem 1.18rem; clip-path:var(--cut) }
+.crew article:first-child { border-color:var(--gold); background:linear-gradient(180deg,#101827d4,#081321d9),url('./art/02.webp') center/cover }
+.crew article:first-child small { color:var(--gold) }
+.crew small { font-size:.78rem }
+.crew h2 { margin:.36rem 0; font:700 1.9rem/1.1 var(--num) }
+.crew h3 { color:var(--gold); font-size:.93rem; margin:.52rem 0 }
+.crew p { font-size:.905rem; line-height:1.72 }
+.models { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem }
+.models div { border-left:2px solid #ee512d; padding-left:1.1rem; font-size:.89rem; color:#c3d4e5 }
+.models b { color:white; font:700 1.2rem/1.4 var(--num); margin-right:.6rem }
+.models small { font-size:.8rem }
+/* 05 — credits */
+.credit { justify-content:space-between; gap:1rem; margin-top:.83rem }
+.credit p { font-size:.86rem }
+.credit button { font-weight:700; font-size:.88rem; color:var(--gold); border-bottom:1px solid }
+table { margin-top:1.15rem; width:100%; border-collapse:collapse; font-size:.915rem; line-height:1.42; text-align:left; table-layout:fixed }
+th,td { padding:.35rem .8rem; border-bottom:1px solid var(--edge); overflow-wrap:anywhere }
+th { color:var(--cyan); font-size:.82rem; letter-spacing:.09em; background:#132435 }
+th:first-child { width:38% }
+th:last-child { width:24% }
+td:first-child { font-weight:700; color:#f3f8ff }
+td:nth-child(2) { color:var(--gold) }
+td:last-child { color:#bed1e3 }
+tr:nth-child(even) { background:#0b1726b0 }
+td a { text-decoration:underline; text-decoration-color:#73869a; text-underline-offset:.18em }
+td span { color:var(--muted); font-size:.87em; margin-left:.52rem }
+dialog { width:min(48rem,94vw); max-height:84dvh; background:#091522; color:#e0e9f3; border:1px solid var(--cyan); padding:0 }
+dialog::backdrop { background:#01040ad9 }
+dialog form { position:sticky; top:0; background:#112739; text-align:right; padding:.65rem 1rem }
+dialog button { color:var(--cyan); font-weight:700 }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:.4rem 1.45rem 1rem; font-size:.92rem }
+@media (max-aspect-ratio: 6/5), (max-width: 740px) {
+  :root { font-size:16px }
+  body { display:block }
+  #deck { width:100%; height:auto; min-height:100dvh; grid-template-rows:auto 1fr auto }
+  header,footer { margin:0; padding:.85rem 5vw }
+  header { flex-wrap:wrap; gap:.75rem; background:var(--ink) }
+  .brand { font-size:.8rem; gap:.75rem }
+  .brand b { font-size:1.5rem }
+  .links { font-size:.82rem; flex:1; justify-content:flex-end; gap:1rem; white-space:nowrap }
+  .links a:last-child { padding:.28rem .58rem }
+  section { padding:1.45rem 5vw 2rem; height:auto }
+  .tag { font-size:.83rem; letter-spacing:.08em; gap:.61rem }
+  .tag b { font-size:.9rem; padding:.22rem .65rem }
+  .tag::after { flex:1; min-width:0 }
+  h1,.overview h1 { font-size:clamp(1.55rem,7vw,2.4rem); letter-spacing:.01em; margin-top:.75rem }
+  p { font-size:.94rem }
+  .intro br { display:none }
+  #crew em, #license em { display:block }
+  .overview { padding-top:clamp(13rem,69vw,23rem) }
+  .cover { width:100%; height:clamp(17rem,89vw,30rem); top:0; mask-image:linear-gradient(black 45%,transparent); object-position:50% 20% }
+  .overview::after { inset:0; background:linear-gradient(transparent 9rem,var(--ink) 22rem); opacity:.46 }
+  .caption { top:1.1rem; left:5vw; right:auto; bottom:auto; text-align:left }
+  .caption b { font-size:1.38rem }
+  .caption small { font-size:.67rem }
+  .loadout { width:auto }
+  .form { grid-template-columns:2rem 6.6rem 1fr; padding:.75rem 0; gap:.18rem }
+  .form b { font-size:.99rem }
+  .form p { font-size:.87rem }
+  .form .number { text-align:left; font-size:1.32rem }
+  .sectors,.split,.audio .split,.crew,.models { grid-template-columns:1fr; gap:1rem }
+  .sectors div { display:grid; grid-template-columns:1fr; padding-left:.84rem }
+  .sectors p { font-size:.9rem }
+  .compare { gap:.5rem; max-width:32rem }
+  .compare img { height:58vw; max-height:21rem; object-position:left }
+  .compare figcaption { font-size:.82rem; padding:.55rem }
+  .stats { padding-right:0; margin-bottom:.55rem }
+  .stats div+div { padding-left:.55rem }
+  .stats div { font-size:.7rem }
+  .data { font-size:1.48rem }
+  .stats i { font-size:.83rem }
+  .notes small { display:block; margin-bottom:.35rem }
+  .audio h2 span { display:block; margin:.35rem 0 }
+  .packing { padding:1.1rem }
+  .metric { font-size:1.55rem; gap:.55rem }
+  .metric strong { font-size:2.18rem }
+  .packing dt { font-size:.82rem }
+  .packing dd,.archive b { font-size:1.08rem }
+  .archive { flex-wrap:wrap; gap:.35rem }
+  .flow { font-size:.85rem; padding:.85rem .4rem; gap:.22rem; text-align:center }
+  .crew h2 { font-size:1.62rem }
+  .crew p,.models div { font-size:.93rem }
+  .models b { display:block }
+  table,tbody,tr,td { display:block }
+  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  tr { padding:.85rem .8rem; border-top:1px solid var(--edge) }
+  td { padding:0; border:0 }
+  td:nth-child(2) { margin:.42rem 0 .26rem }
+  td:last-child { font-size:.84rem }
+  td span { display:block; margin:.2rem 0 0 }
+  td a { text-wrap:balance }
+  td:first-child a { display:inline-block; max-width:100% }
+  .credit { display:grid; justify-items:start }
+  footer { padding:.64rem 3vw calc(.64rem + env(safe-area-inset-bottom)); background:#040911f7; justify-content:center }
+  .controls { position:static; transform:none }
+  .controls,.tabs { gap:1vw }
+  .tabs a,.controls button { width:min(12.5vw,3.5rem); height:2.8rem }
+  .folio,.keys { display:none }
+}
+</style>
+</head>
+<body>
+<div id="deck">
+  <header>
+    <div class="brand"><b>VZ</b> <i>/</i> TECHNICAL DOSSIER</div>
+    <nav class="links" aria-label="ゲームへ移動">
+      <a href="./">◀ ゲームへ戻る</a>
+      <a href="./?mode=hangar">3D 格納庫　↗</a>
+    </nav>
+  </header>
+
+  <main aria-live="polite" aria-atomic="true">
+    <section class="overview" aria-labelledby="overview">
+      <img class="cover" src="./art/01.webp" alt="直立する海を背に黄金の三爪を振りかざすヴァルゼクト">
+      <div class="tag"><b>01</b> OVERVIEW</div>
+      <h1 id="overview">変形を、<em>次の一撃</em>に。</h1>
+      <p class="intro">海が、空へ墜ちていく。重力を取り戻すため、高架から軌道へ。<br>
+        『裂界合体 ヴァルゼクト』は、戦いながら３形態を自在に<br>切り替える三人称視点の3Dシューティング。</p>
+      <div class="loadout">
+        <div class="form"><span class="number">01</span><b>レイヴ<small>RAVE</small></b><p>地上を滑り、黄金の三爪で正面装甲を貫く。</p></div>
+        <div class="form"><span class="number">02</span><b>スキュラ<small>SCYLLA</small></b><p>前進翼を開き、最大12目標を一斉に追う。</p></div>
+        <div class="form"><span class="number">03</span><b>アストレア<small>ASTRAEA</small></b><p>６基のビットが盾の裏へ回り、光を束ねる。</p></div>
+      </div>
+      <div class="caption"><small>裂界合体</small><b>VALZECT</b></div>
+      <div class="sectors">
+        <div><small>01　/　VIADUCT</small><b>直立する海の高架</b><p>重架脚 バスティオン</p></div>
+        <div><small>02　/　CLOUD SEA</small><b>重力断層の雲海</b><p>逆潮艦 リヴァイア</p></div>
+        <div><small>03　/　ORBIT</small><b>断層冠</b><p>軌道中枢 断層冠</p></div>
+      </div>
+      <p style="margin-top:.85rem"><em>《断層継起》</em>　形態武装の直後に変形すると、順序に応じた６通りの追撃が発動。３体のボスの外装を部位ごとに壊し、中央核を狙え。</p>
+    </section>
+
+    <section hidden aria-labelledby="architecture">
+      <div class="tag"><b>02</b> 3D ARCHITECTURE</div>
+      <h1 id="architecture">同じ部品が、<em>0.38 秒</em>で組み替わる。</h1>
+      <div class="split">
+        <div>
+          <div class="compare">
+            <figure><img src="./art/prototype.webp" alt="短い手足と丸い装甲の初期原画"><figcaption><small>PROTOTYPE</small>天鐘合体 アカツガネ</figcaption></figure>
+            <figure><img src="./art/03.webp" alt="肩から脚へ鋭い稜線が続くレイヴの刷新原画"><figcaption><small>REBIRTH　/　9.1 H</small>裂界合体 ヴァルゼクト</figcaption></figure>
+          </div>
+          <div class="stats">
+            <div><b class="data">06 <i>PATHS</i></b>完全変形の経路</div>
+            <div><b class="data">00 <i>HITS</i></b>検査した姿勢の貫通</div>
+            <div><b class="data">60.0 <i>FPS</i></b>Metal 1280×720 平均</div>
+          </div>
+        </div>
+        <div class="notes">
+          <article><h2><small>01 / RIG</small>外部3Dモデルはゼロ</h2>
+            <p>初期案の丸い装甲を細かく分割し、腰を絞った9.1頭身へ。Three.js で断面をつなぎ、装甲や翼をプロシージャルに生成する。変形中も同じ骨格を使い、脚を折り畳んで翼を開く。</p></article>
+          <article><h2><small>02 / LIGHT</small>光の走り方で、鋼を見せる</h2>
+            <p>Canvas でパネル線と粗さ・バンプを生成。45°のクリース法線で稜線を残し、PBR と PMREM による環境光反射（IBL）を重ねる。炉心の HDR Bloom を ACES で画面に収める。</p></article>
+          <article><h2><small>03 / BVH</small>変形の途中も検査する</h2>
+            <p>three-mesh-bvh で往路３本を各101姿勢に分け、非隣接部品126組の交差を検査。貫通は０件。逆の３経路では、全ノードの変換行列を比較。対応する姿勢が往路と一致した。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="audio" hidden aria-labelledby="audio">
+      <div class="tag"><b>03</b> LOCAL AI AUDIO &amp; COMPRESSION</div>
+      <h1 id="audio">15の効果音と５曲を、<em>１台の Mac</em>で。</h1>
+      <div class="split">
+        <div class="notes">
+          <article><h2>MOSS-SoundEffect-v2.0 <span>15 SFX　/　48 kHz</span></h2>
+            <p>Apple M5（32 GB）でローカル推論。変形の重い駆動音と、装甲が噛み合う締結音を別々に生成し、動きの始点と終点に合わせた。</p></article>
+          <article><h2>ACE-Music-V1-Flash <span>05 BGM　/　MLX 4-bit</span></h2>
+            <p>５分58秒でステレオ５曲を作曲。タイトルと３戦場は末尾の2.5秒を先頭に重ねて継ぎ目を消し、終幕はフェードアウト。全曲を −16 LUFS に正規化した。</p></article>
+          <article><h2>Web Audio <span>REAL-TIME MIX</span></h2>
+            <p>実音源を AudioBuffer に展開。12ロックまで半音ずつ上げ、連射時は同時発音数と間隔を制御する。曲は0.75秒でクロスフェードし、ポーズ中は音量と高域を抑える。</p></article>
+        </div>
+        <div class="packing">
+          <img src="./art/04.webp" alt="">
+          <small>GITHUB PAGES　/　配信全体</small>
+          <div class="metric">8.7 MB <span>→</span> <strong>約 3.6 MB</strong></div>
+          <div class="bar"><span></span></div>
+          <dl>
+            <div><dt>効果音　48 kbps モノラル</dt><dd>113 KB</dd></div>
+            <div><dt>楽曲　56 kbps ジョイントステレオ</dt><dd>2.14 MB</dd></div>
+            <div><dt>画廊　WebP ６枚</dt><dd>517 KB</dd></div>
+          </dl>
+          <small>MAKING　/　配信とは別に保存</small>
+          <div class="archive">原画・検証画像・制作記録 <b>174 MB　→　7.2 MB</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section hidden aria-labelledby="crew">
+      <div class="tag"><b>04</b> AI COLLABORATION</div>
+      <h1 id="crew">人が描く理想を、<em>実機で磨く。</em></h1>
+      <div class="flow">指示 <span>→</span> 設計 <span>→</span> 実装 <span>→</span> 実機検収 <span>→</span> 改善</div>
+      <div class="crew">
+        <article><small>01　/　DIRECTOR</small><h2>ユーザー</h2>
+          <h3>人間のディレクター</h3>
+          <p>合体変形のコンセプトを提示。初期案を見て、９頭身の体形と緻密な装甲を造形の基準に定めた。実機プレイの感想を返し、音声モデルの採用を承認。</p></article>
+        <article><small>02　/　ANTIGRAVITY CLI　・　agy</small><h2>Gemini</h2>
+          <h3>司令塔・ローカル推論・品質検収</h3>
+          <p>全体設計と進行を担当し、初期案の刷新を判断。実機プレイで不具合を指摘した。MOSS の MPS パッチと推論、ACE の MLX 作曲、スペクトログラム検証をつなぎ、アセット圧縮と GitHub Pages への配信を統括。</p></article>
+        <article><small>03　/　CODEX</small><h2>GPT-6.3-Astra</h2>
+          <h3>原画・3D設計・本編実装リード</h3>
+          <p>世界観と機体を企画し、Codex で初期10枚・中間稿・刷新５枚を画像生成。9.1頭身のリグをコードで造形し、BVH で変形中の貫通０件を確認。Three.js 本編、格納庫、画廊、実音源ミキサー、本資料と Playwright テストを実装。</p></article>
+      </div>
+      <div class="models">
+        <div><b>MOSS-SoundEffect-v2.0</b><small>OpenMOSS-Team</small><br>48 kHz の効果音15種をローカル生成。</div>
+        <div><b>ACE-Music-V1-Flash</b><small>ACE-Music</small><br>48 kHz ステレオの BGM ５曲をローカル作曲。</div>
+      </div>
+    </section>
+
+    <section hidden aria-labelledby="license">
+      <div class="tag"><b>05</b> LICENSE &amp; ATTRIBUTION</div>
+      <h1 id="license">ライセンスと<wbr><em>制作クレジット</em></h1>
+      <table aria-label="使用ソフトウェア、生成モデル、制作物の出典">
+        <thead><tr><th scope="col">名称・バージョン</th><th scope="col">ライセンス・制作元</th><th scope="col">用途</th></tr></thead>
+        <tbody>
+          <tr><td>Three.js <span>0.186.0</span></td><td>MIT License</td><td>3D描画・機体造形</td></tr>
+          <tr><td>@fontsource/barlow-condensed <span>5.3.1</span></td><td>フォント・パッケージ　SIL OFL 1.1<br><a href="https://github.com/fontsource/fontsource">Fontsource</a> のコード　MIT</td><td>欧文・数値の書体<br>依存指定 ^5.2.0</td></tr>
+          <tr><td><a href="https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0">OpenMOSS-Team/<wbr>MOSS-SoundEffect-v2.0</a></td><td>Apache License 2.0</td><td>効果音15種の生成</td></tr>
+          <tr><td><a href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash">ACE-Music/<wbr>ACE-Music-V1-Flash</a></td><td>重み　<a href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE">ACE Music v1 Flash Community License</a><br>コード　Apache License 2.0</td><td>BGM ５曲の生成<br><a href="https://acemusic.ai">ACE Music</a></td></tr>
+          <tr><td>Vite <span>8.4.2</span></td><td>MIT License</td><td>ビルド</td></tr>
+          <tr><td>three-mesh-bvh <span>0.10.1</span></td><td>MIT License</td><td>変形中の干渉検査</td></tr>
+          <tr><td>Playwright <span>1.65.2</span></td><td>Apache License 2.0</td><td>ブラウザー E2E 検証</td></tr>
+          <tr><td>コンセプト原画</td><td>OpenAI Codex 画像生成</td><td>本リポジトリに収録</td></tr>
+          <tr><td>ゲーム本体・3Dリグ・演出コード</td><td><a href="https://github.com/kazuph/vibe-coding-apps">kazuph/vibe-coding-apps</a></td><td>VALZECT 本編・格納庫</td></tr>
+        </tbody>
+      </table>
+      <div class="credit"><p>音声モデルの欄は制作に使ったモデルの条件です。ゲームには生成済みの音源を収録しています。</p>
+        <button id="notices" aria-haspopup="dialog">同梱ライブラリ・書体の許諾全文　＋</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="folio"><strong id="page">01</strong> / 05</div>
+    <nav class="controls" aria-label="資料のページ切り替え">
+      <button id="prev" aria-label="前のページ">←</button>
+      <div class="tabs">
+        <a href="#1" aria-label="01 作品概要">01</a>
+        <a href="#2" aria-label="02 3D設計">02</a>
+        <a href="#3" aria-label="03 音源制作と圧縮">03</a>
+        <a href="#4" aria-label="04 制作体制">04</a>
+        <a href="#5" aria-label="05 ライセンス">05</a>
+      </div>
+      <button id="next" aria-label="次のページ">→</button>
+    </nav>
+    <div class="keys"><b>←　→</b> /　SPACE　/　SWIPE</div>
+  </footer>
+</div>
+<dialog aria-label="Three.js と Barlow Condensed のライセンス">
+  <form method="dialog"><button>閉じる　×</button></form>
+  <pre>Three.js
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Barlow Condensed
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+  </pre>
+</dialog>
+<script>
+  const slides = [...document.querySelectorAll('main section')]
+  const tabs = [...document.querySelectorAll('.tabs a')]
+  const prev = document.querySelector('#prev')
+  const next = document.querySelector('#next')
+  const dialog = document.querySelector('dialog')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let current = -1
+  function display() {
+    const index = /^#[1-5]$/.test(location.hash) ? Number(location.hash[1]) - 1 : 0
+    if (current === index) return
+    if (dialog.open) dialog.close()
+    const direction = Math.sign(index - current)
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== index
+      tabs[i].removeAttribute('aria-current')
+    })
+    tabs[index].setAttribute('aria-current', 'page')
+    document.querySelector('#page').textContent = tabs[index].textContent
+    document.querySelector('#deck').style.setProperty('--progress', (index + 1) / slides.length * 100 + '%')
+    prev.disabled = index === 0
+    next.disabled = index === slides.length - 1
+    document.title = tabs[index].ariaLabel + '｜機体資料・ヴァルゼクト'
+    scrollTo(0, 0)
+    if (!reduced.matches && current !== -1) {
+      slides[index].animate([{ opacity:.4, transform:'translateX(' + direction * 18 + 'px)' },
+                             { opacity:1, transform:'none' }], { duration:240, easing:'ease-out' })
+    }
+    current = index
+  }
+  function move(step) {
+    const tab = tabs[current + step]
+    if (tab) {
+      if (step === 0) scrollTo(0, 0)
+      location.hash = tab.hash
+      display()
+    }
+  }
+  tabs.forEach((tab, index) => tab.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    move(index - current)
+  })
+  history.scrollRestoration = 'manual'
+  addEventListener('hashchange', display)
+  prev.onclick = () => move(-1)
+  next.onclick = () => move(1)
+  document.querySelector('#notices').onclick = () => dialog.showModal()
+  addEventListener('keydown', e => {
+    if (dialog.open || e.metaKey || e.ctrlKey || e.altKey) return
+    if (!['ArrowLeft','ArrowRight','Space'].includes(e.code)) return
+    if (e.code === 'Space' && e.target.matches('#notices')) return
+    e.preventDefault()
+    if (!e.repeat) move(e.code === 'ArrowLeft' || e.shiftKey ? -1 : 1)
+  })
+  let start
+  addEventListener('touchstart', e => {
+    start = e.touches.length === 1 && !dialog.open ? e.touches[0] : null
+  }, { passive:true })
+  addEventListener('touchend', e => {
+    if (!start) return
+    const dx = e.changedTouches[0].clientX - start.clientX
+    const dy = e.changedTouches[0].clientY - start.clientY
+    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1)
+    start = null
+  })
+  display()
+</script>
+</body>
+</html>

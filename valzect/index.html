@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <title>裂界合体 ヴァルゼクト — VALZECT</title>
+    <meta name="theme-color" content="#100f16" />
+    <link rel="icon" href="./art/01.webp" />
+  </head>
+  <body>
+    <canvas id="world" tabindex="-1" aria-label="ヴァルゼクト ゲーム画面"></canvas>
+    <main id="home">
+      <div class="poster"></div>
+      <div class="mast"><b>VZ</b><span>PROJECT　 /　 REBIRTH</span></div>
+      <section class="hero">
+        <div class="kicker">裂界合体　ヴァルゼクト</div>
+        <h1>VALZECT</h1>
+        <p>海が、空へ墜ちていく。</p>
+        <div id="menu">
+          <button class="primary" id="launch">出撃する <small>LAUNCH</small><i>▶</i></button>
+          <button id="select">戦場選択 <small>STAGE SELECT</small></button>
+          <a href="?mode=hangar" id="hangar">機体格納庫 <small>3D HANGAR　↗</small></a>
+          <button id="art">制作画廊 <small>ART GALLERY</small></button>
+          <button id="controls">操作ガイド <small>CONTROLS</small></button>
+          <a href="./dossier.html" id="dossier">機体資料・ライセンス <small>TECH &amp; LICENSE　↗</small></a>
+        </div>
+      </section>
+      <div class="foot">
+        <span>HIGH SCORE　<b id="best">0000000</b></span
+        ><span>G–01　 /　 A–02　 /　 O–03</span>
+      </div>
+    </main>
+    <nav>
+      <button id="mute" aria-label="音の切替">音 ON</button
+      ><button id="config" aria-label="設定">設定</button><button id="pause" hidden>Ⅱ</button>
+    </nav>
+    <section id="hud" hidden>
+      <div class="hudTop"><small id="area"></small><b id="points"></b><span id="chain"></span></div>
+      <div id="boss"></div>
+      <div id="target"></div>
+      <div id="markers"></div>
+      <div id="reticle"></div>
+      <div id="notice"></div>
+      <div id="flash"></div>
+      <section class="stats">
+        <strong id="form"></strong>
+        <div>
+          <small id="weapon"></small>
+          <div id="charge"><div></div></div>
+          <b id="armor"></b>
+        </div>
+      </section>
+      <div id="combo"></div>
+      <div id="help">
+        WASD 移動　 J 射撃　 K 溜めて離す　 1 / 2 / 3 変形　 SPACE 回避　 Q 重力波　 E 覚醒
+      </div>
+      <div id="touch">
+        <div id="stick"><div></div></div>
+        <div class="forms">
+          <button data-key="Digit1">R</button><button data-key="Digit2">S</button
+          ><button data-key="Digit3">A</button>
+        </div>
+        <div class="actions">
+          <button data-key="KeyQ">波</button><button data-key="KeyE">覚</button
+          ><button data-key="Space">避</button><button data-key="KeyK">溜</button
+          ><button data-key="KeyJ">撃</button>
+        </div>
+      </div>
+    </section>
+    <section id="scene" hidden></section>
+    <dialog id="modal">
+      <button id="close" aria-label="閉じる">×</button>
+      <section id="contents"></section>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
