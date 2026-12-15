@@ -1365,6 +1365,7 @@ dialog,
   text-wrap: balance;
 }
 .panel #again,
+.panel #restart,
 .panel #tohome {
   display: grid;
   place-items: center;

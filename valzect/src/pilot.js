@@ -118,6 +118,7 @@ function screen(mode) {
   if (takesGameInput(mode)) canvas.focus({ preventScroll: true })
   $('hud').hidden = mode !== 'play'
   $('pause').hidden = mode !== 'play'
+  $('navHome').hidden = mode === 'home'
   scene.hidden = ['play', 'home'].includes(mode)
   scene.className = ''
   scene.innerHTML = ''
@@ -171,9 +172,20 @@ function screen(mode) {
             a[2] +
             '</button>',
         )
-        .join('') + '<p>外装を一枚修復　／　選択して次の戦場へ</p>',
+        .join('') +
+        '<p>外装を一枚修復　／　選択して次の戦場へ</p><button id="tohome">タイトルへ</button>',
     )
-    scene.querySelectorAll('[data-up]').forEach((b) => (b.onclick = () => choose(+b.dataset.up)))
+    scene.querySelectorAll('[data-up]').forEach(
+      (b) =>
+        (b.onclick = (e) => {
+          e.stopPropagation()
+          choose(+b.dataset.up)
+        }),
+    )
+    $('tohome').onclick = (e) => {
+      e.stopPropagation()
+      home()
+    }
   }
   if (['clear', 'dead'].includes(mode)) {
     const clear = mode === 'clear'
@@ -183,11 +195,24 @@ function screen(mode) {
       clear ? '海が、雨になって帰る。' : '外装、限界。',
       results(clear) +
         '<button class="primary" id="again">' +
-        (clear ? 'もう一度出撃' : 'この戦場から再出撃') +
-        '</button><button id="tohome">タイトルへ</button>',
+        (clear ? '初めからもう一度出撃' : 'この戦場から続ける') +
+        '</button>' +
+        (clear ? '' : '<button id="restart">初めから出撃</button>') +
+        '<button id="tohome">タイトルへ</button>',
     )
-    $('again').onclick = retry
-    $('tohome').onclick = home
+    $('again').onclick = (e) => {
+      e.stopPropagation()
+      retry()
+    }
+    if (!clear)
+      $('restart').onclick = (e) => {
+        e.stopPropagation()
+        start(1)
+      }
+    $('tohome').onclick = (e) => {
+      e.stopPropagation()
+      home()
+    }
   }
   if (mode === 'rain') {
     scene.className = 'cinema rain'
@@ -343,6 +368,7 @@ function config() {
 function mute() {
   $('mute').textContent = settings(undefined, !settings().mute).mute ? '音 OFF' : '音 ON'
 }
+$('navHome').onclick = home
 $('mute').onclick = mute
 $('config').onclick = $('pause').onclick = config
 $('art').onclick = () => gallery()
@@ -730,6 +756,10 @@ window.__VALZECT_DEBUG__ = {
   invincible: (yes = true) => (g.god = yes),
   skip,
   home,
+  fail: () => {
+    g.hp = 0
+    g.cut('dead')
+  },
   choose,
   breakPart: (i) => {
     const a = g.boss?.parts[i]
