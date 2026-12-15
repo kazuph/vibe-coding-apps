@@ -2,7 +2,7 @@ var e=`    <main>
       <canvas id="view" aria-label="ヴァルゼクト 3Dモデル"></canvas>
       <section id="hud">
         <header>
-          <a id="back" href="./">‹ TITLE</a>
+          <a id="back" href="./">‹ タイトルへ</a>
           <div>
             <span>裂界合体 ヴァルゼクト</span>
             <h1>VALZECT</h1>

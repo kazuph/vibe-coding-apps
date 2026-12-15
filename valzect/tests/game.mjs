@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 
 const check = process.env.CHECK
-const folder = check ? '.artifacts' : '../making/rebirth/playtest'
+const folder = process.env.CAPTURE ? '../making/rebirth/playtest' : '.artifacts'
 await mkdir(folder, { recursive: true })
 const server = await preview({
   build: { outDir: '../docs/valzect' },
@@ -428,6 +428,7 @@ try {
         await act('breakPart', boss.parts.length - 1)
         await wait(() => window.__VALZECT_DEBUG__.state().mode === 'upgrade')
         assert.equal(await page.locator('.upgrade').count(), 2)
+        assert.equal(await page.locator('#scene #tohome').isVisible(), true)
         if (i === 1) await shot('23-upgrade')
         await page
           .locator('.upgrade')
@@ -440,6 +441,44 @@ try {
         assert.equal(next.upgrades.length, 1)
       }
     }
+    // Verify title-return button in gameplay and 3-way choice on sortie failed (dead)
+    await act('stage', 2)
+    await wait(() => window.__VALZECT_DEBUG__.state().mode === 'play')
+    assert.equal(await page.locator('#navHome').isVisible(), true)
+    await page.click('#navHome')
+    assert.equal((await state()).mode, 'home')
+    await act('stage', 2)
+    await act('fail')
+    await wait(() => window.__VALZECT_DEBUG__.state().mode === 'dead')
+    const deadOffsets = await page.locator('#scene .panel').evaluate((panel) => {
+      const center = ({ left, width }) => left + width / 2
+      const axis = center(panel.getBoundingClientRect())
+      return ['#again', '#restart', '#tohome'].map((id) => {
+        const button = panel.querySelector(id)
+        const label = document.createRange()
+        label.selectNodeContents(button)
+        return {
+          id,
+          button: center(button.getBoundingClientRect()) - axis,
+          label: center(label.getBoundingClientRect()) - axis,
+        }
+      })
+    })
+    for (const { id, button, label } of deadOffsets) {
+      assert(Math.abs(button) < 1 && Math.abs(label) < 1, id + ' off center ' + JSON.stringify(deadOffsets))
+    }
+    await page.click('#again')
+    await wait(() => window.__VALZECT_DEBUG__.state().mode === 'intro')
+    assert.equal((await state()).stage, 2)
+    await act('fail')
+    await wait(() => window.__VALZECT_DEBUG__.state().mode === 'dead')
+    await page.click('#restart')
+    await wait(() => window.__VALZECT_DEBUG__.state().mode === 'intro')
+    assert.equal((await state()).stage, 1)
+    await act('fail')
+    await wait(() => window.__VALZECT_DEBUG__.state().mode === 'dead')
+    await page.click('#tohome')
+    assert.equal((await state()).mode, 'home')
     for (const [width, height, stage, name] of [
       [390, 844, 1, '24-portrait'],
       [844, 390, 2, '25-landscape'],
