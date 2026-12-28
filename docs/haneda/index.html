@@ -30,17 +30,30 @@ h2{margin:6px 0 14px}
 p{font-size:12px;line-height:1.7}#close{float:right;padding:8px 14px}
 @media(max-width:780px),(pointer:coarse){#hint{bottom:165px;font-size:11px}header{gap:5px}header button,header a,#place{font-size:12px;padding:10px}#place{gap:6px}b{font-size:15px}small{font-size:8px}}
 @media(max-height:500px){#hint{bottom:4px}#alt{bottom:88px}}
+
+#mapButton{position:fixed;left:16px;top:91px;padding:5px;overflow:hidden;border-radius:15px}
+#chart{width:112px;height:98px;pointer-events:none}
+#mapButton.big{inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:4}
+.big #chart{width:min(92vw,78vh);height:min(84vw,72vh)}
+#credit{position:fixed;bottom:0;right:0;background:#07223bd9;padding:2px 6px;font-size:10px}
+#credit a{border:0;padding:0;background:none;text-decoration:underline}
+#stairs{position:fixed;left:50%;bottom:28%;transform:translateX(-50%);background:#075683}
+@media(max-height:500px){#mapButton{top:72px}#chart{width:82px;height:64px}#hint{display:none}}
+@media(max-width:420px){header{left:6px;right:6px}#place,header button{padding:8px}#place b{display:none}#chart{width:86px;height:80px}#mapButton{top:69px;left:8px}#height{padding:9px}#mode{padding:14px}}
 </style>
 <header><a href="../" aria-label="アプリ一覧へ">‹</a><div class="panel" id="place"><b>HND</b><div><small>羽田さんぽ</small><span id="area"></span></div></div><button id="day">夕方に</button><button id="guide">案内</button></header>
-<div id="hint"></div><div id="toast" hidden></div>
+<button id="mapButton" aria-label="地図を拡大・縮小"><canvas id="chart"></canvas><small id="legend">地図</small></button>
+<div id="credit"><a id="geo" target="_blank" rel="noopener">現在地</a> ・ <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> ・ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 空中写真</a></div>
+<button id="stairs" hidden></button><div id="hint"></div><div id="toast" hidden></div>
 <div id="pad"><div id="stick"></div></div>
 <div id="alt" hidden><button id="up">▲ 上昇</button><button id="down">▼ 下降</button></div>
 <footer><div id="height" class="panel" hidden></div><button id="mode">鳥になる</button></footer>
 <dialog id="menu"><button id="close">閉じる</button><h2>羽田さんぽ</h2>
-<p>行き先を選ぶと近くに移動します。金色の輪に近づいてスタンプを集めよう。</p><button id="panorama" style="width:100%;background:#126798;margin-bottom:8px">空港を上空から見渡す</button><div id="spots"></div>
+<p>左上の地図をタップで拡大。階段に近づくと階を移れます。金色の輪に近づいてスタンプを集めよう。</p><button id="panorama" style="width:100%;background:#126798;margin-bottom:8px">空港を上空から見渡す</button><div id="spots"></div>
 <p>左のスティックで移動、画面をドラッグして見回します。鳥になると高さも変えられます。空中から歩くモードに戻ると展望デッキに着きます。<br>PC ｜ WASD 移動 ・ ← → 旋回 ・ F 変身 ・ Space 上昇 ・ Shift 下降</p>
-<small style="color:#526d80">第3ターミナルを中心に配置や縮尺をアレンジした架空の空港です。実際の案内には使えません。</small></dialog>
+<small style="color:#526d80">地図はOpenStreetMap（ODbL）を加工し、国土地理院の空中写真を重ねています。T3の3〜5階の一部を探索できます。内装・高さ・一部の通路は推定です。現地の案内には使えません。</small></dialog>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
-<script src="world.js"></script>
-<script src="play.js"></script>
+<script src="map.js?v=2"></script>
+<script src="world.js?v=2"></script>
+<script src="play.js?v=2"></script>
 </html>
