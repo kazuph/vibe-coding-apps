@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>羽田さんぽ | HND</title>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none}
+body{margin:0;background:#88cfed;color:white;font: bold 14px system-ui,sans-serif;overflow:hidden}
+canvas{display:block}button,a,.panel{color:white;border:1px solid #ffffff50;background:#092442e8;box-shadow:0 4px 18px #0a203629;border-radius:16px;font:inherit;padding:12px 16px;cursor:pointer;text-decoration:none}
+button:active{transform:scale(.95)}button:hover,a:hover{border-color:white}
+header,footer,#alt{position:fixed;display:flex;gap:8px;align-items:center;right: max(16px,env(safe-area-inset-right))}
+header{top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left))}
+#place{display:flex;align-items:center;gap:12px;margin-right:auto;cursor:default}
+b{color:#ffcf52;letter-spacing:.08em;font-size:21px}
+small{display:block;font-size:10px;letter-spacing:.13em;color:#aadeff}
+footer{bottom:max(22px,env(safe-area-inset-bottom))}
+#mode{background:#ffd052;color:#122e46;font-size:17px;padding:16px 22px}
+#alt{bottom:98px;flex-direction:column}
+#alt button{width:68px;padding:14px 0}
+[hidden]{display:none!important}
+#pad{position:fixed;left:max(24px,env(safe-area-inset-left));bottom:24px;width:120px;height:120px;border-radius:50%;border:2px solid #fffb;background:#0a294366;display:grid;place-items:center}
+#stick{background:white;border-radius:50%;width:46px;height:46px;box-shadow:0 4px 10px #1235}
+#hint,#toast{position:fixed;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;border-radius:24px;background:#06233dd9;padding:10px 18px;white-space:nowrap;font-size:13px}
+#hint{bottom:20px}#toast{top:23%;color:#ffda68}
+dialog{width:min(420px,94%);background:#f5faff;color:#123353;border:0;border-radius:22px;padding:20px;max-height:90dvh;overflow:auto;touch-action:pan-y}
+dialog *{touch-action:pan-y}dialog::backdrop{background:#06192d88}
+h2{margin:6px 0 14px}
+#spots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#spots button{text-align:left;border-radius:10px;font-size:13px;padding:12px 9px}
+p{font-size:12px;line-height:1.7}#close{float:right;padding:8px 14px}
+@media(max-width:780px),(pointer:coarse){#hint{bottom:165px;font-size:11px}header{gap:5px}header button,header a,#place{font-size:12px;padding:10px}#place{gap:6px}b{font-size:15px}small{font-size:8px}}
+@media(max-height:500px){#hint{bottom:4px}#alt{bottom:88px}}
+</style>
+<header><a href="../" aria-label="アプリ一覧へ">‹</a><div class="panel" id="place"><b>HND</b><div><small>羽田さんぽ</small><span id="area"></span></div></div><button id="day">夕方に</button><button id="guide">案内</button></header>
+<div id="hint"></div><div id="toast" hidden></div>
+<div id="pad"><div id="stick"></div></div>
+<div id="alt" hidden><button id="up">▲ 上昇</button><button id="down">▼ 下降</button></div>
+<footer><div id="height" class="panel" hidden></div><button id="mode">鳥になる</button></footer>
+<dialog id="menu"><button id="close">閉じる</button><h2>羽田さんぽ</h2>
+<p>行き先を選ぶと近くに移動します。金色の輪に近づいてスタンプを集めよう。</p><button id="panorama" style="width:100%;background:#126798;margin-bottom:8px">空港を上空から見渡す</button><div id="spots"></div>
+<p>左のスティックで移動、画面をドラッグして見回します。鳥になると高さも変えられます。空中から歩くモードに戻ると展望デッキに着きます。<br>PC ｜ WASD 移動 ・ ← → 旋回 ・ F 変身 ・ Space 上昇 ・ Shift 下降</p>
+<small style="color:#526d80">第3ターミナルを中心に配置や縮尺をアレンジした架空の空港です。実際の案内には使えません。</small></dialog>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
+<script src="world.js"></script>
+<script src="play.js"></script>
+</html>
